@@ -1,12 +1,13 @@
 # gcp-monitoring-exporter
 
+[![CI](https://github.com/slimane-lakehal/gcp-monitoring-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/slimane-lakehal/gcp-monitoring-exporter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 
 **Your Google Cloud metrics, in BigQuery, queryable with SQL.**
 
-A small Cloud Run Job that copies [Cloud Monitoring](https://cloud.google.com/monitoring)
-metrics into BigQuery as hourly rows. One Python file, no framework.
+Export [Google Cloud Monitoring](https://cloud.google.com/monitoring) (formerly Stackdriver)
+metrics to BigQuery as hourly rows, with a small Cloud Run Job. One Python file, no framework.
 
 ```
 Cloud Scheduler ──> Cloud Run Job ──> Monitoring API ──> BigQuery
@@ -39,6 +40,8 @@ You need Python 3.10+, the [gcloud CLI](https://cloud.google.com/sdk/docs/instal
 project with the Monitoring and BigQuery APIs enabled.
 
 ```bash
+git clone https://github.com/slimane-lakehal/gcp-monitoring-exporter.git
+cd gcp-monitoring-exporter
 pip install -r requirements.txt
 gcloud auth application-default login
 
